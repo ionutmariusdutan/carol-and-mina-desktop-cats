@@ -266,3 +266,7 @@ and signing process, and the privacy statement.
 > **not yet signed** and Windows shows "Unknown publisher" and SmartScreen
 > warnings (see the download steps above). We plan to reapply as the
 > project grows.
+
+## Contributing
+
+Anyone can contribute — code, community cats, ideas or bug reports. See [CONTRIBUTING.md](CONTRIBUTING.md).
