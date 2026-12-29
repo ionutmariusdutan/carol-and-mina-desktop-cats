@@ -224,6 +224,8 @@ async function publishCat(app, safeStorage, profile, log, progress) {
     name: String(profile.name || 'Cat').slice(0, 16),
     owner: tok.login,
     slug,
+    breed: profile.custom.breed || '',
+    bio: profile.custom.bio || '',
     traits: profile.custom.traits || {},
     consent: true,
     app: 'Carol and Mina Desktop Cats',
@@ -237,7 +239,7 @@ async function publishCat(app, safeStorage, profile, log, progress) {
   const prUrl = await openPr(tok.access_token, repoOwner, branch,
     'Community cat: ' + meta.name + ' (@' + tok.login + ')',
     'Published from the Carol and Mina app with the owner\'s explicit consent.\n\n' +
-    '- Cat: **' + meta.name + '**\n- Owner: @' + tok.login + '\n- Folder: `' + dir + '/` (32 sprites + profile.json)\n\n' +
+    '- Cat: **' + meta.name + '**' + (meta.breed ? ' (' + meta.breed + ')' : '') + '\n- Owner: @' + tok.login + '\n- Folder: `' + dir + '/` (32 sprites + profile.json)\n\n' +
     'The owner can withdraw this cat at any time from the app (removal PR).');
   log('github publish PR ' + prUrl);
   return { slug, prUrl, owner: tok.login };
@@ -271,4 +273,53 @@ async function unpublishCat(app, safeStorage, profile, log, progress) {
   return { slug, prUrl, owner: tok.login };
 }
 
-module.exports = { CLIENT_ID, OWNER, REPO, startDeviceFlow, pollDeviceFlow, publishCat, unpublishCat, loadToken, clearToken, slugify };
+
+// --- community list (public, no auth needed) ---
+async function listCommunity(app, safeStorage) {
+  const tok = app ? loadToken(app, safeStorage) : null;
+  const opts = tok ? { token: tok.access_token } : {};
+  const r = await api('GET', `/repos/${OWNER}/${REPO}/contents/community`, opts);
+  if (r.status === 404) return [];
+  if (r.status < 200 || r.status >= 300) throw new Error((r.json && r.json.message) || ('GitHub ' + r.status));
+  const dirs = (r.json || []).filter(x => x.type === 'dir');
+  const out = [];
+  for (const d of dirs) {
+    try {
+      const p = await apiOk('GET', `/repos/${OWNER}/${REPO}/contents/community/${d.name}/profile.json`, opts);
+      const meta = JSON.parse(Buffer.from(p.content, 'base64').toString('utf8'));
+      out.push({ slug: d.name, name: meta.name || d.name, breed: meta.breed || '', bio: meta.bio || '',
+        owner: meta.owner || '', traits: meta.traits || {},
+        idleUrl: `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/community/${d.name}/idle_0.png` });
+    } catch (e) { /* skip broken entry */ }
+  }
+  return out;
+}
+function fetchBinary(url) {
+  return new Promise((resolve, reject) => {
+    https.get(url, { headers: { 'User-Agent': 'Carol-and-Mina-Desktop-Cats' } }, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) return resolve(fetchBinary(res.headers.location));
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => res.statusCode === 200 ? resolve(Buffer.concat(chunks)) : reject(new Error('Download ' + res.statusCode)));
+    }).on('error', reject);
+  });
+}
+async function downloadCommunity(slug) {
+  if (!/^[a-z0-9-]{1,40}$/.test(slug)) throw new Error('Invalid cat');
+  const sprites = {};
+  for (const an of ANIMS) for (let i = 0; i < 4; i++) {
+    const buf = await fetchBinary(`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/community/${slug}/${an}_${i}.png`);
+    sprites[an + '_' + i] = 'data:image/png;base64,' + buf.toString('base64');
+  }
+  return sprites;
+}
+async function prState(prUrl, app, safeStorage) {
+  const tok = app ? loadToken(app, safeStorage) : null;
+  const m = /github\.com\/[^/]+\/[^/]+\/pull\/(\d+)/.exec(prUrl || '');
+  if (!m) return null;
+  const r = await api('GET', `/repos/${OWNER}/${REPO}/pulls/${m[1]}`, tok ? { token: tok.access_token } : {});
+  if (r.status !== 200) return null;
+  return r.json.merged ? 'merged' : r.json.state; // open | closed | merged
+}
+
+module.exports = { listCommunity, downloadCommunity, prState, CLIENT_ID, OWNER, REPO, startDeviceFlow, pollDeviceFlow, publishCat, unpublishCat, loadToken, clearToken, slugify };

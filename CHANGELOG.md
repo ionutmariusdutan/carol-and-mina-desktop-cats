@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.2.0 — 2026-12-30
+- Community cats list in Settings: browse cats published by their owners, preview
+  name/breed/owner/bio, add one to your desktop with one click.
+- Breed picker in the wizard (Purina breed list) with automatic description and
+  personality traits per breed; breed + bio saved and published in profile.json.
+- GitHub consent checkbox next to each custom cat — can be given any time after creation.
+- Pull request status refreshes when Settings opens: merged shows "Published on GitHub".
+- Wizard step 1 Next activates live when typing the name.
+- Laser pointer trail, yarn ball with rolling strands, richer hearts, "wheee!",
+  click sparkles, optional name + happiness badges (Settings → General).
+
 ## 4.1.0 — 2026-12-29
 - Publish your custom cat on GitHub (only with your explicit consent): sign in with
   GitHub in Settings, the app opens a pull request; it goes public only after approval.

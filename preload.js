@@ -22,6 +22,9 @@ contextBridge.exposeInMainWorld('deskpet', {
   githubUnpublish: uid => ipcRenderer.invoke('github-unpublish', uid),
   onGithubProgress: cb => on('github-progress', cb),
   openExternal: url => ipcRenderer.send('open-external', url),
+  communityList: () => ipcRenderer.invoke('community-list'),
+  communityDownload: slug => ipcRenderer.invoke('community-download', slug),
+  githubRefreshPr: () => ipcRenderer.invoke('github-refresh-pr'),
   saveReference: which => ipcRenderer.invoke('save-reference', which),
   setFocusable: v => ipcRenderer.send('set-focusable', !!v),
 });

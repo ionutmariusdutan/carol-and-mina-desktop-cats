@@ -79,6 +79,7 @@ const DEFAULTS = {
   chase: 'sometimes', // often | sometimes | never
   displayId: null,
   autostart: false,
+  badges: false,
   visible: true,
   battery: true,
   sound: 'quiet', // off | quiet | normal
@@ -105,13 +106,15 @@ function sanitizeCustom(custom) {
     const v = Number(custom.traits && custom.traits[k]);
     traits[k] = Number.isFinite(v) ? Math.max(0.7, Math.min(1.3, v)) : 1;
   }
-  const out = { sprites, traits, consent: custom.consent === true };
+  const out = { sprites, traits, consent: custom.consent === true,
+    breed: typeof custom.breed === 'string' ? custom.breed.trim().slice(0, 32) : '',
+    bio: typeof custom.bio === 'string' ? custom.bio.trim().slice(0, 300) : '' };
   const pub = custom.published;
   if (pub && typeof pub === 'object' && typeof pub.slug === 'string' && /^[a-z0-9-]{1,40}$/.test(pub.slug)) {
     out.published = { slug: pub.slug,
       prUrl: typeof pub.prUrl === 'string' && pub.prUrl.startsWith('https://github.com/') ? pub.prUrl.slice(0, 200) : '',
       owner: typeof pub.owner === 'string' ? pub.owner.slice(0, 40) : '',
-      state: pub.state === 'removal-requested' ? 'removal-requested' : 'pr-open' };
+      state: ['removal-requested', 'published'].includes(pub.state) ? pub.state : 'pr-open' };
   }
   return out;
 }
@@ -671,6 +674,30 @@ ipcMain.handle('github-unpublish', async (_e, uid) => {
     return { ok: true, prUrl: r.prUrl, slug: r.slug };
   } catch (e) { logLine('github unpublish error: ' + e.message); return { ok: false, error: e.message }; }
 });
+
+ipcMain.handle('community-list', async () => {
+  try { return { ok: true, cats: await github.listCommunity(app, safeStorage) }; }
+  catch (e) { logLine('community list error: ' + e.message); return { ok: false, error: e.message }; }
+});
+ipcMain.handle('community-download', async (_e, slug) => {
+  try { return { ok: true, sprites: await github.downloadCommunity(slug) }; }
+  catch (e) { logLine('community download error: ' + e.message); return { ok: false, error: e.message }; }
+});
+ipcMain.handle('github-refresh-pr', async () => {
+  let changed = false;
+  for (const p of settings.profiles || []) {
+    const pub = p.custom && p.custom.published;
+    if (!pub || !pub.prUrl || pub.state === 'published') continue;
+    try {
+      const st = await github.prState(pub.prUrl, app, safeStorage);
+      if (st === 'merged' && pub.state !== 'published') { pub.state = 'published'; changed = true; }
+      else if (st === 'closed' && pub.state === 'pr-open') { delete p.custom.published; changed = true; }
+    } catch (e) { /* offline: keep state */ }
+  }
+  if (changed) applySettings({});
+  return { ok: true, changed };
+});
+
 ipcMain.on('open-external', (_e, url) => {
   if (typeof url === 'string' && url.startsWith('https://github.com/')) shell.openExternal(url);
 });
