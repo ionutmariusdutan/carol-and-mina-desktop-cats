@@ -2,6 +2,7 @@
 
 ## 4.2.0 — 2026-12-30
 - Create-your-cat wizard now asks Gemini for TWO 2K sheets (4x8, 32 large poses each, 64 frames) and slices both.
+- Breed catalogue trimmed to Carol, Mina + 6 popular breeds (smaller download, Carol/Mina quality untouched).
 - Community cats list in Settings: browse cats published by their owners, preview
   name/breed/owner/bio, add one to your desktop with one click.
 - Breed picker in the wizard (Purina breed list) with automatic description and
