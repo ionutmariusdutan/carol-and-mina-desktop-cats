@@ -32,13 +32,7 @@ Install steps per platform are at the bottom of this README
   public only after approval. You can withdraw it at any time from the app.
 - Fixed the wizard sheet upload (Next could stay greyed out) and the Export profile button.
 
-## What's new in 4.2
-- **Community cats** — browse cats published by their owners in Settings and add one to your desktop.
-- **Breed picker** (Purina breed list) with automatic description and personality traits.
-- Consent can be given any time after creation; PR status refreshes in Settings.
-- Laser trail, yarn ball, richer hearts, "wheee!", click sparkles, optional name + happiness badges.
-
-## What's new in 4.2.0
+## What's new in 4.0.1
 
 - Fixed downloading the Carol/Mina reference sheets in the Create your own cat wizard (native Save dialog).
 
