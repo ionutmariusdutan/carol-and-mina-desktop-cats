@@ -1,0 +1,14 @@
+{
+  "name": "Test",
+  "owner": "idutantest",
+  "slug": "test-98g3ji",
+  "traits": {
+    "energy": 1,
+    "vocal": 1,
+    "social": 1,
+    "size": 1
+  },
+  "consent": true,
+  "app": "Carol and Mina Desktop Cats",
+  "publishedAt": "2026-12-29T21:51:44.341Z"
+}
