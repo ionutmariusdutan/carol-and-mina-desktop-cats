@@ -31,7 +31,7 @@ const T = {
     catName: 'Cat name', breedLabel: 'Breed (optional)', breedPh: 'e.g. Persian, Maine Coon, mixed', photosHint: 'You do not upload photos here. In the next step you will attach at least 8 photos of your cat (front and side, more is welcome) directly in Google Gemini, together with a Carol/Mina reference sheet. Here you only need her name.', addPhotos: 'Add photos',
     genHint: 'Copy the prompt, download the 2 reference sheets for both Carol and Mina, then in Google Gemini (Nano Banana) attach the reference + your photos and paste the prompt.',
     copyPrompt: 'Copy prompt', copied: 'Copied!', dlCarol: 'Download Carol reference', dlMina: 'Download Mina reference', openGemini: 'Open Gemini',
-    sheetHint: 'Upload the generated sprite sheet (32 poses).', chooseSheet: 'Choose sheet image', slicing: 'Slicing…', sliced: 'poses sliced', gridFallback: 'grid fallback used',
+    sheetHint: 'Upload BOTH generated sheets: sheet 1 (idle/walk/run/sit) and sheet 2 (sleep/jump/play/stretch), 32 large poses each, 64 frames total.', chooseSheet: 'Sheet 1 (idle, walk, run, sit)', chooseSheet2: 'Sheet 2 (sleep, jump, play, stretch)', slicing: 'Slicing…', sliced: 'poses sliced', gridFallback: 'grid fallback used',
     traitsHint: 'Personality traits (0.7–1.3)', consent: 'I agree to publish this cat in the public GitHub list . Without consent she stays only on this computer.',
     saveCat: 'Save my cat', saved: 'Saved! She is on your desktop.', back: 'Back', next: 'Next', startOver: 'Start over', needName: 'Give your cat a name to continue.', needSheet: 'Upload and slice a sheet first.', exportProfile: 'Export profile (.json)', importProfile: 'Import profile', imported: 'Profile imported!', importError: 'Invalid profile file (needs 32 sprites).', publish: 'Publish on GitHub', unpublish: 'Withdraw from GitHub', publishing: 'Publishing…', ghSignin: 'Sign in with GitHub', ghCode: 'Enter this code on GitHub:', ghWaiting: 'Waiting for authorization…', ghAs: 'GitHub: @', ghSignout: 'Sign out', prOpen: 'Pull request open — waiting for approval', removalReq: 'Removal requested', viewPr: 'View pull request', needConsent: 'Consent was not given — this cat stays local.', consentToggle: 'I agree to publish this cat on GitHub', ghError: 'GitHub error: ', community: 'Community cats', communityHint: 'Cats published by their owners on GitHub. Add one to your desktop!', communityLoad: 'Load community cats', communityLoading: 'Loading…', communityEmpty: 'No community cats yet.', communityAdd: 'Add to desktop', communityAdded: 'Added!', addedBy: 'added by @', published: 'Published on GitHub', badges: 'Name + happiness badges' },
   ro: { title: 'Setări', myCats: 'Pisicile mele', addCat: 'Adaugă o pisică', general: 'General', phrases: 'Fraze proprii',
@@ -49,7 +49,7 @@ const T = {
     catName: 'Numele pisicii', breedLabel: 'Rasa (opțional)', breedPh: 'ex. Persană, Maine Coon, metis', photosHint: 'Nu încarci poze aici. La pasul următor atașezi cel puțin 8 poze cu pisica ta (față și profil, mai multe sunt binevenite) direct în Google Gemini, împreună cu un sheet de referință Carol/Mina. Aici ai nevoie doar de numele ei.', addPhotos: 'Adaugă poze',
     genHint: 'Copiază promptul, descarcă cele 2 sheet-uri de referință pentru Carol și Mina, apoi în Google Gemini (Nano Banana) atașează referința + pozele tale și lipește promptul.',
     copyPrompt: 'Copiază promptul', copied: 'Copiat!', dlCarol: 'Descarcă referința Carol', dlMina: 'Descarcă referința Mina', openGemini: 'Deschide Gemini',
-    sheetHint: 'Încarcă sheet-ul generat (32 de poze).', chooseSheet: 'Alege imaginea sheet', slicing: 'Se taie…', sliced: 'poze tăiate', gridFallback: 's-a folosit grila',
+    sheetHint: 'Încarcă AMBELE sheet-uri generate: sheet 1 (idle/walk/run/sit) și sheet 2 (sleep/jump/play/stretch), câte 32 de poze mari, 64 de cadre în total.', chooseSheet: 'Sheet 1 (idle, walk, run, sit)', chooseSheet2: 'Sheet 2 (sleep, jump, play, stretch)', slicing: 'Se taie…', sliced: 'poze tăiate', gridFallback: 's-a folosit grila',
     traitsHint: 'Trăsături de personalitate (0.7–1.3)', consent: 'Sunt de acord ca pisica să fie publicată în lista publică GitHub . Fără acord rămâne doar pe acest calculator.',
     saveCat: 'Salvează pisica', saved: 'Salvată! E pe desktopul tău.', back: 'Înapoi', next: 'Continuă', startOver: 'Reîncepe', needName: 'Dă-i pisicii un nume ca să continui.', needSheet: 'Încarcă și taie mai întâi un sheet.', exportProfile: 'Exportă profilul (.json)', importProfile: 'Importă profil', imported: 'Profil importat!', importError: 'Fișier de profil invalid (trebuie 32 de sprite-uri).', publish: 'Publică pe GitHub', unpublish: 'Retrage de pe GitHub', publishing: 'Se publică…', ghSignin: 'Autentificare cu GitHub', ghCode: 'Introdu codul acesta pe GitHub:', ghWaiting: 'Aștept autorizarea…', ghAs: 'GitHub: @', ghSignout: 'Deconectare', prOpen: 'Pull request deschis — așteaptă aprobarea', removalReq: 'Retragere cerută', viewPr: 'Vezi pull request-ul', needConsent: 'Consimțământul nu a fost dat — pisica rămâne locală.', consentToggle: 'Sunt de acord să public această pisică pe GitHub', ghError: 'Eroare GitHub: ', community: 'Pisicile comunității', communityHint: 'Pisici publicate de stăpânii lor pe GitHub. Adaugă una pe desktop!', communityLoad: 'Încarcă pisicile comunității', communityLoading: 'Se încarcă…', communityEmpty: 'Încă nicio pisică a comunității.', communityAdd: 'Adaugă pe desktop', communityAdded: 'Adăugată!', addedBy: 'adăugată de @', published: 'Publicată pe GitHub', badges: 'Etichete nume + fericire' },
   es: { title: 'Ajustes', myCats: 'Mis gatas', addCat: 'Añadir una gata', general: 'General', phrases: 'Frases propias',
@@ -158,7 +158,7 @@ function breedPreset(name) {
 function wizPrompt() {
   return 'Create this same high-detail, clear, larger-sprite sheet for my cat. Turn my cat from these reference photos into a cute 2D pixel-art game character that I can use as an animated desktop pet, using the attached Carol/Mina sheet ONLY as the style and layout template. ' +
   'Preserve my cat\'s distinctive fur, eye colour, nose, facial markings, collar and body proportions. Make it adorable and expressive while keeping it recognizable as my actual cat. ' +
-  'Create a game-ready sprite sheet with exactly 32 poses in 8 rows x 4 columns, like the attached reference: row 1 idle and blinking x4, row 2 walking x4, row 3 running x4, row 4 sitting x4, row 5 sleeping x4, row 6 jumping x4, row 7 playing with its paws x4, row 8 stretching x4. ' +
+  'Create TWO game-ready sprite sheets at 2K resolution (2688x1512), each with exactly 32 large poses in 4 rows x 8 columns, 64 frames total with smooth in-between motion. SHEET 1: row 1 idle and blinking x8, row 2 walking x8, row 3 running x8, row 4 sitting x8. SHEET 2 (same cat, same size and style): row 1 sleeping x8, row 2 jumping x8, row 3 playing with its paws x8, row 4 stretching x8. Generate sheet 1 first, then sheet 2. ' +
   'Plain uniform cream background (#f9f3e4), no text, no labels, no borders, no shadows, each pose fully inside its cell, same cat size in every pose, feet aligned.';
 }
 function wizHtml() {
@@ -179,11 +179,12 @@ function wizHtml() {
     </div>`;
   else if (wiz.step === 3) body = `
     <div class="hint">${esc(t('sheetHint'))}</div>
-    <div class="frm"><label>${esc(t('chooseSheet'))}</label><input type="file" id="wiz-sheet" accept="image/*"></div>
+    <div class="frm"><label>${esc(t('chooseSheet'))}</label><input type="file" id="wiz-sheet1" accept="image/*"></div>
+    <div class="frm"><label>${esc(t('chooseSheet2'))}</label><input type="file" id="wiz-sheet2" accept="image/*"></div>
     ${wiz.sheetName ? `<div class="hint">${esc(wiz.sheetName)}</div>` : ''}${wizError ? `<div class="hint">⚠️ ${esc(wizError)}</div>` : ''}`;
   else if (wiz.step === 4) body = wiz.slicing
     ? `<div class="hint">${esc(t('slicing'))} ${wiz.slicing}/32</div>`
-    : wiz.sprites ? `<div class="hint">32 ${esc(t('sliced'))}${wiz.fallback ? ' (' + esc(t('gridFallback')) + ')' : ''}</div>
+    : wiz.sprites ? `<div class="hint">64 ${esc(t('sliced'))}${wiz.fallback ? ' (' + esc(t('gridFallback')) + ')' : ''}</div>
       <div class="wiz-thumbs big">${Object.values(wiz.sprites).map(p => `<img src="${p}" alt="">`).join('')}</div>`
     : `<div class="hint">${esc(t('needSheet'))}</div>`;
   else body = `
@@ -194,7 +195,7 @@ function wizHtml() {
       <input type="range" class="wiz-trait" data-k="${k}" min="0.7" max="1.3" step="0.05" value="${wiz.traits[k]}"></div>`).join('')}
     <label class="wiz-consent"><input type="checkbox" id="wiz-consent" ${wiz.consent ? 'checked' : ''}> ${esc(t('consent'))}</label>
     ${wiz.saved ? `<div class="hint">✅ ${esc(t('saved'))}</div>` : ''}`;
-  const canNext = wiz.step === 1 ? !!wiz.name.trim() : wiz.step === 3 ? !!wiz.sprites : wiz.step === 4 ? !!wiz.sprites : true;
+  const canNext = wiz.step === 1 ? !!wiz.name.trim() : wiz.step === 3 ? !!(wiz.sprites && Object.keys(wiz.sprites).length >= 64) : wiz.step === 4 ? !!wiz.sprites : true;
   return `<section id="sec-create">
     <h2>🐾 ${esc(t('createCat'))}</h2>
     <div class="wiz-steps">${steps.map((s, i) => `<span class="${i + 1 === wiz.step ? 'on' : i + 1 < wiz.step ? 'done' : ''}">${i + 1}. ${esc(s)}</span>`).join('')}</div>
@@ -210,7 +211,7 @@ function wizHtml() {
     ${wiz.step === 1 && !wiz.name.trim() ? `<div class="hint">${esc(t('needName'))}</div>` : ''}
   </section>`;
 }
-function wizSliceFile(file) {
+function wizSliceFile(file, part) {
   wizError = '';
   const reader = new FileReader();
   reader.onerror = () => { wizError = 'Could not read that image file. Try a PNG or JPEG sprite sheet.'; render(); };
@@ -226,9 +227,9 @@ function wizSliceFile(file) {
     // Let the progress UI paint, then slice (synchronous, ~1s) with progress callbacks.
     setTimeout(() => { try {
       const r = window.PET_SLICE.sliceSheet({ width: c.width, height: c.height, data: data.data },
-        done => { wiz.slicing = done; const el = document.querySelector('#sec-create .hint'); if (el) el.textContent = t('slicing') + ' ' + done + '/32'; });
+        done => { wiz.slicing = done; const el = document.querySelector('#sec-create .hint'); if (el) el.textContent = t('slicing') + ' ' + done + '/32'; }, part === 2 ? ['sleep','jump','play','stretch'] : ['idle','walk','run','sit']);
       wiz.fallback = r.fallback;
-      wiz.sprites = {};
+      wiz.sprites = wiz.sprites || {};
       for (const f of r.frames) {
         const src = document.createElement('canvas'); src.width = f.width; src.height = f.height;
         src.getContext('2d').putImageData(new ImageData(f.data, f.width, f.height), 0, 0);
@@ -237,7 +238,7 @@ function wizSliceFile(file) {
         og.drawImage(src, Math.round((200 - f.scaledW) / 2), 158 - f.scaledH, f.scaledW, f.scaledH);
         wiz.sprites[f.name] = out.toDataURL('image/png');
       }
-      wiz.slicing = 0; wizSave(); render();
+      wiz.slicing = 0; if (Object.keys(wiz.sprites).length < 64) wiz.step = 3; wizSave(); render();
     } catch (e) { wiz.step = 3; wiz.slicing = 0; wizError = 'Slicing failed: ' + e.message; if (api.log) api.log('wizard slice error: ' + e.message); render(); } }, 30);
     } catch (e) { wizError = 'Could not process that image: ' + e.message; if (api.log) api.log('wizard sheet error: ' + e.message); render(); }
   };
@@ -409,7 +410,7 @@ app.addEventListener('change', e => {
       r.readAsDataURL(f); });
     return;
   }
-  if (el.id === 'wiz-sheet' && el.files[0]) { wiz.sheetName = el.files[0].name; wizSliceFile(el.files[0]); return; }
+  if ((el.id === 'wiz-sheet1' || el.id === 'wiz-sheet2') && el.files[0]) { wiz.sheetName = el.files[0].name; wizSliceFile(el.files[0], el.id === 'wiz-sheet2' ? 2 : 1); return; }
   if (el.id === 'wiz-consent') { wiz.consent = el.checked; wizSave(); return; }
   if (el.classList && el.classList.contains('gh-consent')) {
     sendProfiles(profiles().map(p => p.uid === el.dataset.uid && p.custom

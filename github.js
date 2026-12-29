@@ -196,7 +196,8 @@ async function openPr(token, headOwner, branch, title, body) {
 function validateCat(profile) {
   if (!profile || !profile.custom || profile.custom.consent !== true) throw new Error('Consent is required to publish');
   const sprites = profile.custom.sprites || {};
-  for (const a of ANIMS) for (let i = 0; i < 4; i++) {
+  const nF = sprites.idle_7 ? 8 : 4;
+  for (const a of ANIMS) for (let i = 0; i < nF; i++) {
     const v = sprites[a + '_' + i];
     if (typeof v !== 'string' || !v.startsWith('data:image/png;base64,') || v.length > 400000) {
       throw new Error('Missing or invalid sprite ' + a + '_' + i);
@@ -214,7 +215,8 @@ async function publishCat(app, safeStorage, profile, log, progress) {
   progress('fork');
   const repoOwner = await ensureFork(tok.access_token, tok.login, log);
   const files = [];
-  for (const a of ANIMS) for (let i = 0; i < 4; i++) {
+  const nF = profile.custom.sprites.idle_7 ? 8 : 4;
+  for (const a of ANIMS) for (let i = 0; i < nF; i++) {
     files.push({
       path: `${dir}/${a}_${i}.png`,
       contentBase64: profile.custom.sprites[a + '_' + i].split(',')[1],
@@ -239,7 +241,7 @@ async function publishCat(app, safeStorage, profile, log, progress) {
   const prUrl = await openPr(tok.access_token, repoOwner, branch,
     'Community cat: ' + meta.name + ' (@' + tok.login + ')',
     'Published from the Carol and Mina app with the owner\'s explicit consent.\n\n' +
-    '- Cat: **' + meta.name + '**' + (meta.breed ? ' (' + meta.breed + ')' : '') + '\n- Owner: @' + tok.login + '\n- Folder: `' + dir + '/` (32 sprites + profile.json)\n\n' +
+    '- Cat: **' + meta.name + '**' + (meta.breed ? ' (' + meta.breed + ')' : '') + '\n- Owner: @' + tok.login + '\n- Folder: `' + dir + '/` (' + (nF * 8) + ' sprites + profile.json)\n\n' +
     'The owner can withdraw this cat at any time from the app (removal PR).');
   log('github publish PR ' + prUrl);
   return { slug, prUrl, owner: tok.login };
@@ -307,9 +309,11 @@ function fetchBinary(url) {
 async function downloadCommunity(slug) {
   if (!/^[a-z0-9-]{1,40}$/.test(slug)) throw new Error('Invalid cat');
   const sprites = {};
-  for (const an of ANIMS) for (let i = 0; i < 4; i++) {
-    const buf = await fetchBinary(`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/community/${slug}/${an}_${i}.png`);
-    sprites[an + '_' + i] = 'data:image/png;base64,' + buf.toString('base64');
+  for (const an of ANIMS) for (let i = 0; i < 8; i++) {
+    try {
+      const buf = await fetchBinary(`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/community/${slug}/${an}_${i}.png`);
+      sprites[an + '_' + i] = 'data:image/png;base64,' + buf.toString('base64');
+    } catch (e) { if (i < 4) throw e; }
   }
   return sprites;
 }

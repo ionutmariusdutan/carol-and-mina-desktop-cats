@@ -114,16 +114,17 @@ function cutout(img, box, bg, pad) {
 }
 // Slice a sheet into 32 normalized 200x160 RGBA frames in reading order.
 // onProgress(done,total) optional. Returns {frames:[{name,width,height,data}], fallback, scale}
-function sliceSheet(img, onProgress) {
+function sliceSheet(img, onProgress, anims) {
+  anims = anims && anims.length ? anims : ANIMS;
   const bg = bgColor(img);
   const { boxes, fallback } = findBoxes(img, bg);
   const cuts = boxes.map((b, i) => { const c = cutout(img, b, bg); if (onProgress) onProgress(i + 1, 32); return c; });
-  const ref = [0, 1, 2, 3, 12, 13, 14, 15].map(i => cuts[i].height);
+  const ref = cuts.slice(0, 8).map(c => c.height);
   let scale = TARGET_H / median(ref);
   const maxw = Math.max(...cuts.map(c => c.width)) * scale;
   if (maxw > CW - 6) scale *= (CW - 6) / maxw;
   const frames = cuts.map((cut, idx) => ({
-    name: ANIMS[(idx / 4) | 0] + '_' + (idx % 4),
+    name: anims[(idx / 8) | 0] + '_' + (idx % 8),
     width: cut.width, height: cut.height, data: cut.data,
     scaledW: Math.max(1, Math.round(cut.width * scale)),
     scaledH: Math.max(1, Math.round(cut.height * scale)),

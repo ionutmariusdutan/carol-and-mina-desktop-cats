@@ -66,7 +66,8 @@ function maskFromImage(img, cw, ch) {
 function ensureCustomSprites(profile) {
   if (!profile || !profile.custom || !profile.custom.sprites || customLoaded.has(profile.breed)) return;
   const base = META['russian-blue'] || META.carol;
-  META[profile.breed] = { frames: { ...base.frames }, facing: { ...base.facing }, remap: base.remap, k: base.k, cw: 200, ch: 160, masks: {} };
+  const nF = profile.custom.sprites.idle_7 ? 8 : 4;
+  META[profile.breed] = { frames: Object.fromEntries(Object.keys(base.frames).map(a => [a, nF])), facing: { ...base.facing }, remap: base.remap, k: base.k, cw: 200, ch: 160, masks: {} };
   SPR[profile.breed] = {};
   for (const an of Object.keys(base.frames)) {
     SPR[profile.breed][an] = [];

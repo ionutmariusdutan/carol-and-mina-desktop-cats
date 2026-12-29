@@ -96,7 +96,8 @@ const CUSTOM_ANIMS = ['idle', 'walk', 'run', 'sit', 'sleep', 'jump', 'play', 'st
 function sanitizeCustom(custom) {
   if (!custom || typeof custom !== 'object' || !custom.sprites || typeof custom.sprites !== 'object') return null;
   const sprites = {};
-  for (const an of CUSTOM_ANIMS) for (let i = 0; i < 4; i++) {
+  const nFrames = custom.sprites.idle_7 ? 8 : 4;
+  for (const an of CUSTOM_ANIMS) for (let i = 0; i < nFrames; i++) {
     const key = an + '_' + i, v = custom.sprites[key];
     if (typeof v !== 'string' || !v.startsWith('data:image/png;base64,') || v.length > 300 * 1024) return null;
     sprites[key] = v;
