@@ -38,6 +38,13 @@ Install steps per platform are at the bottom of this README
 
 <p align="center"><img src="docs/breeds-v4-gallery.png" width="1000" alt="Carol, Mina and 21 breeds"></p>
 
+## Community cats
+Cats created and published by their owners, with consent, from the app
+(Settings → Create your own cat → Publish on GitHub).
+
+<p align="center"><img src="community/test-98g3ji/idle_0.png" width="120" alt="Test"></p>
+<p align="center"><b>Test</b> by <a href="https://github.com/idutantest">@idutantest</a></p>
+
 ## What's new in 3.1.1
 
 Diagnostic log (`app.log`) with per-minute heartbeat and an "Open logs
