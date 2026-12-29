@@ -391,7 +391,9 @@ class Cat {
   setAnim(name, seq, fps, loop = true) {
     // behaviours are written for 5-frame animations; the artwork has 4, so translate the frame numbers
     const rm = this.meta.remap && this.meta.remap[name];
-    if (rm) seq = loop && seq.length === 5 && seq.join() === '0,1,2,3,4' ? [0, 1, 2, 3] : seq.map(i => rm[i] ?? i);
+    const nFrames = (this.meta.frames && this.meta.frames[name]) || 4;
+    if (nFrames >= 8 && loop && (seq.join() === '0,1,2,3,4' || seq.join() === '0,1,2,3')) { seq = [0, 1, 2, 3, 4, 5, 6, 7]; fps = fps * 2; }
+    else if (rm) seq = loop && seq.length === 5 && seq.join() === '0,1,2,3,4' ? [0, 1, 2, 3] : seq.map(i => rm[i] ?? i);
     const c = this.cur;
     if (c.name === name && c.loop === loop && c.fps === fps && c.seq.join() === seq.join()) return;
     this.cur = { name, seq, fps, t: 0, loop };

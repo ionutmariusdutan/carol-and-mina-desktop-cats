@@ -8,7 +8,7 @@
 - GitHub consent checkbox next to each custom cat — can be given any time after creation.
 - Pull request status refreshes when Settings opens: merged shows "Published on GitHub".
 - Wizard step 1 Next activates live when typing the name.
-- New clearer Carol & Mina sprite sheets.
+- New expanded 64-frame Carol & Mina sprite sheets (8 frames per animation, smoother motion).
 - Laser pointer trail, yarn ball with rolling strands, richer hearts, "wheee!",
   click sparkles, optional name + happiness badges (Settings → General).
 
