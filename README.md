@@ -252,6 +252,11 @@ Download from the [Releases page](https://github.com/ionutmariusdutan/carol-and-
   asks, then finish with **Settings → Privacy & Security → Open Anyway**. Your profile is kept.
   ⚠️ If macOS shows a dialog with **Move to Trash** and **Done**, click **Done** — never
   **Move to Trash** — then go to **Settings → Privacy & Security → Open Anyway**.
+  🔐 macOS may also ask for your login keychain password ("Carol and Mina Safe Storage").
+  That is the app decrypting your saved GitHub sign-in token (used only to publish your
+  own cats). The password is checked locally by macOS and never leaves your Mac.
+  Click **Always Allow** so it does not ask again for this version. Denying is safe too —
+  the app works normally, you just sign in to GitHub again when publishing.
 * **Linux:** download the `.AppImage` (x64 or arm64), make it executable and run it — no install needed.
   Debian/Ubuntu users can instead install the `.deb`: `sudo apt install ./carol-and-mina-desktop-pets_4.2.0_amd64.deb`
   ```bash
