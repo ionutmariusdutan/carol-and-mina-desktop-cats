@@ -41,7 +41,7 @@ jobs:
         working-directory: mobile
         run: |
           npm install
-          npx cap add ios || true
+          rm -rf ios && npx cap add ios
           mkdir -p www/carol www/mina
           cp ../assets/carol/*.png www/carol/ || true
           cp ../assets/mina/*.png www/mina/ || true
