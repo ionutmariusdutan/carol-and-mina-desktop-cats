@@ -21,6 +21,8 @@ jobs:
           cp ../assets/carol/*.png www/carol/ || true
           cp ../assets/mina/*.png www/mina/ || true
           npx cap sync android
+      - name: Integrate overlay
+        run: python3 mobile/android-overlay/integrate.py
       - name: Build debug APK
         working-directory: mobile/android
         run: ./gradlew assembleDebug
