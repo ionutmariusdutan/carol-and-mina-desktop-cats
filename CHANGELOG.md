@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.1.0 — 2026-12-30
+- Move cats between displays: new "All displays" mode (Settings → Display) spans the
+  whole virtual desktop, so cats can be dragged from one monitor to another.
+- Care card: "Move to Display N" buttons (shown with multiple monitors) and a
+  Settings shortcut button.
+- Mobile v5 in development (Android overlay + iOS companion, see mobile/).
+
 ## 4.2.0 — 2026-12-30
 - Create-your-cat wizard now asks Gemini for TWO 2K sheets (4x8, 32 large poses each, 64 frames) and slices both.
 - Breed catalogue trimmed to Carol, Mina + 6 popular breeds (smaller download, Carol/Mina quality untouched).

@@ -32,7 +32,13 @@ Install steps per platform are at the bottom of this README
 
 ![Community cats published on GitHub](docs/shots/13-community.jpg)
 
-## What's new in 5 (in development — not yet released)
+## What's new in 5.1 (in development — not yet released)
+
+- Move cats between displays: "All displays" mode + drag & drop across monitors, or "Move to Display N" from the care card.
+- Settings shortcut in the care card.
+- Mobile v5 in development: Android overlay + iOS companion.
+
+## What's new in 5 (mobile, in development)
 
 Mobile: Android overlay app (cats above other apps) and iOS companion (app + widget + Live Activity), reusing the same sprites. See `mobile/` and `ROADMAP-5.md`.
 
