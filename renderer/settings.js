@@ -338,7 +338,7 @@ function render() {
       ${selectHtml('opt-quiet', t('quietHours'), [['off', t('off')], ['night', t('night')], ['work', t('work')]], S.quiet)}
       ${selectHtml('opt-accessory', t('accessories'), [['none', t('none')], ['bow', t('bow')], ['collar', t('collar')], ['hat', t('hat')], ['holiday', t('holiday')]], S.accessory)}
       ${selectHtml('opt-chase', t('chasing'), [['often', t('often')], ['sometimes', t('sometimes')], ['never', t('never')]], S.chase)}
-      ${selectHtml('opt-display', t('display'), [['', t('primary')], ...displays.map(d => [d.id, d.label])], S.displayId == null ? '' : S.displayId)}
+      ${selectHtml('opt-display', t('display'), [['', t('primary')], ['all', S.lang === 'ro' ? 'Toate ecranele' : 'All displays'], ...displays.map(d => [d.id, d.label])], S.displayId == null ? '' : S.displayId)}
       <div class="frm"><label for="opt-battery">${esc(t('battery'))}</label><input type="checkbox" id="opt-battery" ${S.battery !== false ? 'checked' : ''}></div>
       <div class="frm"><label for="opt-badges">${esc(t('badges'))}</label><input type="checkbox" id="opt-badges" ${S.badges ? 'checked' : '' }></div>
       <div class="frm"><label for="opt-autostart">${esc(t('autostart'))}</label><input type="checkbox" id="opt-autostart" ${S.autostart ? 'checked' : ''}></div>
@@ -456,7 +456,7 @@ app.addEventListener('change', e => {
   else if (el.id === 'opt-quiet') api.setSettings({ quiet: el.value });
   else if (el.id === 'opt-accessory') api.setSettings({ accessory: el.value });
   else if (el.id === 'opt-chase') api.setSettings({ chase: el.value });
-  else if (el.id === 'opt-display') api.setSettings({ displayId: el.value === '' ? null : Number(el.value) });
+  else if (el.id === 'opt-display') api.setSettings({ displayId: el.value === '' ? null : el.value === 'all' ? 'all' : Number(el.value) });
   else if (el.id === 'opt-battery') api.setSettings({ battery: el.checked });
   else if (el.id === 'opt-autostart') api.setSettings({ autostart: el.checked });
   else if (el.id === 'opt-badges') api.setSettings({ badges: el.checked });

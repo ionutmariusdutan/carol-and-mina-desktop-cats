@@ -12,3 +12,7 @@ Approved by Ionut on 2026-12-30.
 ## Other approved ideas
 Relationships, routines, weather/season, toy unlocks, mini-games, performance, in-app update download, accessibility/calm mode.
 Not planned: Pomodoro, photo mode, health/vet, photo album.
+
+## 5.1 (requested 2026-12-30)
+- Move cats to another display when multiple monitors are active: drag & drop across screens (All displays mode, window spans the virtual desktop) or "Move to Display N" buttons in the care card.
+- Settings shortcut button in the care card.

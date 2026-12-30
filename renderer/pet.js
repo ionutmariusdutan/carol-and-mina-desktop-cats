@@ -1959,7 +1959,12 @@ function renderCard() {
     <div class="banner">${others ? '<button class="sw" data-a="prev">‹</button>' : ''}<div><div class="nm">${esc(c.name.toUpperCase())}</div><div class="stt" id="cstt">${esc(tr(c.status()))}</div></div>${others ? '<button class="sw" data-a="next">›</button>' : ''}</div>
     <div class="stats">${STATS.map(([k, ic, l]) => `<div class="st"><div class="lb">${ic} ${tr(l)}</div><div class="pw" id="cs-${k}">${k === 'energy' ? battHTML(st[k], c.sleeping) : paws(st[k])}</div></div>`).join('')}</div>
     <div class="tabs">${['play', 'food', 'tricks', 'me'].map(t => `<button data-tab="${t}" class="${card.tab === t ? 'on' : ''}">${tr(t[0].toUpperCase() + t.slice(1))}</button>`).join('')}</div>
-    ${body}`;
+    ${body}
+    <div class="cardfoot">
+      <button data-a="open-settings">⚙ ${S.lang === 'ro' ? 'Setări' : 'Settings'}</button>
+      ${(L.displays && L.displays.length > 1) ? L.displays.map((d, i) =>
+        `<button data-a="move-display" data-i="${i}">🖥 ${S.lang === 'ro' ? 'Mută pe' : 'Move to'} ${d.label}</button>`).join('') : ''}
+    </div>`;
 }
 function refreshCard() { // cheap live update of status + paws
   const c = card.cat; if (!c) return;
@@ -1993,6 +1998,7 @@ function overCard(x, y) {
 // Pointer capture keeps the drag tied to this one press, and any move with the button already up ends it,
 // so a release that Windows never delivers can't leave the card stuck to the cursor.
 let cardDrag = null;
+let pendingMove = null;
 function endCardDrag() {
   if (!cardDrag) return;
   try { if (cardEl.hasPointerCapture(cardDrag.id)) cardEl.releasePointerCapture(cardDrag.id); } catch (e) { /* ignore */ }
@@ -2022,6 +2028,15 @@ cardEl.addEventListener('click', e => {
   if (b.dataset.tab) { card.tab = b.dataset.tab; renderCard(); return; }
   const a = b.dataset.a, c = card.cat;
   if (a === 'close') { closeCard(); return; }
+  if (a === 'open-settings') { api.openSettings(); return; }
+  if (a === 'move-display') {
+    const d = (L.displays || [])[Number(b.dataset.i)]; if (!d) return;
+    const go = () => { const dd = (L.displays || [])[Number(b.dataset.i)] || d;
+      c.x = dd.x + dd.w / 2; c.y = dd.waY + dd.waH; c.perched = false; say(c, 'mrrp!'); };
+    if (!L.allDisplays) { pendingMove = go; api.setSettings({ displayId: 'all' }); }
+    else go();
+    return;
+  }
   if (a === 'prev' || a === 'next') { const i = world.cats.indexOf(c), n = world.cats.length; openCard(world.cats[(i + (a === 'next' ? 1 : n - 1)) % n], true); return; }
   if (a === 'save-name') {
     const v = (document.getElementById('nm-in') || {}).value || '';
@@ -2123,7 +2138,7 @@ function onClick(c) {
   c.interrupt(c.pet, 2);
 }
 api.onCursor(p => { cursor.x = p.x; cursor.y = p.y; cursor.inside = p.x >= 0 && p.y >= 0 && p.x <= L.w && p.y <= L.h; });
-api.onLayout(l => { L = l; resize(); });
+api.onLayout(l => { L = l; resize(); if (pendingMove) { const go = pendingMove; pendingMove = null; go(); } });
 let wasQuiet = false;
 function quietTransition() {
   const q = quietNow();

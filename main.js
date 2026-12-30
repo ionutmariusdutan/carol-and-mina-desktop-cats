@@ -252,18 +252,36 @@ function pickDisplay() {
   return all.find(d => d.id === settings.displayId) || screen.getPrimaryDisplay();
 }
 
+let curBounds = null;
+function unionBounds() {
+  const all = screen.getAllDisplays();
+  const x = Math.min(...all.map(d => d.bounds.x)), y = Math.min(...all.map(d => d.bounds.y));
+  const r = Math.max(...all.map(d => d.bounds.x + d.bounds.width));
+  const btm = Math.max(...all.map(d => d.bounds.y + d.bounds.height));
+  return { x, y, width: r - x, height: btm - y };
+}
 function layoutFor(d) {
-  const b = d.bounds, wa = d.workArea;
+  const allMode = settings.displayId === 'all';
+  const b = allMode ? unionBounds() : d.bounds;
+  curBounds = b;
+  const wa = d.workArea;
   return {
-    w: b.width, h: b.height,
+    w: b.width, h: b.height, allDisplays: allMode,
     wa: { x: wa.x - b.x, y: wa.y - b.y, w: wa.width, h: wa.height },
+    displays: screen.getAllDisplays().map((dd, i) => ({
+      id: dd.id, label: `Display ${i + 1}`,
+      x: dd.bounds.x - b.x, y: dd.bounds.y - b.y,
+      w: dd.bounds.width, h: dd.bounds.height,
+      waY: dd.workArea.y - b.y, waH: dd.workArea.height,
+    })),
     dpr: d.scaleFactor || 1,
   };
 }
 
 function createWindow() {
   curDisplay = pickDisplay();
-  const b = curDisplay.bounds;
+  const b = settings.displayId === 'all' ? unionBounds() : curDisplay.bounds;
+  curBounds = b;
   win = new BrowserWindow({
     x: b.x, y: b.y, width: b.width, height: b.height,
     transparent: true, frame: false, hasShadow: false, backgroundColor: '#00000000',
@@ -336,8 +354,9 @@ function openSettings(section) {
 function repositionWindow() {
   if (!win) return;
   curDisplay = pickDisplay();
-  win.setBounds(curDisplay.bounds);
-  win.webContents.send('layout', layoutFor(curDisplay));
+  const layout = layoutFor(curDisplay);
+  win.setBounds(curBounds);
+  win.webContents.send('layout', layout);
 }
 
 function startPolling() {
@@ -345,7 +364,7 @@ function startPolling() {
   pollTimer = setInterval(() => {
     if (!win || win.isDestroyed() || !win.isVisible()) return;
     const p = screen.getCursorScreenPoint();
-    const b = curDisplay.bounds;
+    const b = curBounds || curDisplay.bounds;
     const x = p.x - b.x, y = p.y - b.y;
     if (x === lx && y === ly) return;
     lx = x; ly = y;
@@ -769,6 +788,7 @@ ipcMain.on('settings-patch', (_e, patch) => {
   if (typeof patch.autostart === 'boolean') clean.autostart = patch.autostart;
   if ('displayId' in patch) {
     if (patch.displayId === null) clean.displayId = null;
+    else if (patch.displayId === 'all') clean.displayId = 'all';
     else if (typeof patch.displayId === 'number' && screen.getAllDisplays().some(d => d.id === patch.displayId)) clean.displayId = patch.displayId;
   }
   if (Object.keys(clean).length) applySettings(clean);
