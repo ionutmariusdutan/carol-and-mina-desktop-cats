@@ -28,6 +28,10 @@ Install steps per platform are at the bottom of this README
 
 ![Settings: community cats, create your own cat, breed picker](docs/shots/12-settings.jpg)
 
+![Publish your cat on GitHub from Settings](docs/shots/14-publish.jpg)
+
+![Community cats published on GitHub](docs/shots/13-community.jpg)
+
 ## What's new in 4.2
 - **Community cats** — browse cats published by their owners in Settings and add one to your desktop.
 - **Breed picker** (Purina breed list) with automatic description and personality traits.
