@@ -30,3 +30,23 @@ jobs:
         with:
           name: carol-and-mina-android-debug
           path: mobile/android/app/build/outputs/apk/debug/*.apk
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Install Capacitor iOS
+        working-directory: mobile
+        run: |
+          npm install
+          npx cap add ios || true
+          mkdir -p www/carol www/mina
+          cp ../assets/carol/*.png www/carol/ || true
+          cp ../assets/mina/*.png www/mina/ || true
+          npx cap sync ios
+      - name: Build for simulator (unsigned)
+        working-directory: mobile/ios/App
+        run: |
+          xcodebuild -workspace App.xcworkspace -scheme App -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build
