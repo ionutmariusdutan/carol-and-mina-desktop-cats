@@ -32,6 +32,10 @@ Install steps per platform are at the bottom of this README
 
 ![Community cats published on GitHub](docs/shots/13-community.jpg)
 
+## What's new in 5 (in development — not yet released)
+
+Mobile: Android overlay app (cats above other apps) and iOS companion (app + widget + Live Activity), reusing the same sprites. See `mobile/` and `ROADMAP-5.md`.
+
 ## What's new in 4.2
 - **Community cats** — browse cats published by their owners in Settings and add one to your desktop.
 - **Breed picker** (Purina breed list) with automatic description and personality traits.
