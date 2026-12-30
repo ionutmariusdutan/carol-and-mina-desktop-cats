@@ -1,0 +1,30 @@
+name: Build mobile v5
+on:
+  workflow_dispatch:
+  push:
+    paths: ["mobile/**", ".github/workflows/build-mobile.yml"]
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Install Capacitor
+        working-directory: mobile
+        run: |
+          npm install
+          npx cap add android || true
+          mkdir -p www/carol www/mina
+          cp ../assets/carol/*.png www/carol/ || true
+          cp ../assets/mina/*.png www/mina/ || true
+          npx cap sync android
+      - name: Build debug APK
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carol-and-mina-android-debug
+          path: mobile/android/app/build/outputs/apk/debug/*.apk
