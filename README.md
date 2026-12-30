@@ -5,7 +5,7 @@ taskbar/Dock edge, chase your cursor, play with a ball and with each other.
 They sit in a transparent, click-through, always-on-top overlay, so they never block your work –
 the window only becomes clickable while your mouse is directly over a cat.
 
-![Carol and Mina on the desktop, with Mina's care card open](docs/preview.png)
+![Carol and Mina on the desktop](docs/shots/01-hero.jpg)
 
 ## Download
 Ready-made apps, no Node.js needed — pick your platform:
@@ -19,6 +19,14 @@ Ready-made apps, no Node.js needed — pick your platform:
 All versions are on the [Releases page](https://github.com/ionutmariusdutan/carol-and-mina-desktop-cats/releases/latest).
 Install steps per platform are at the bottom of this README
 ([Prebuilt apps](#prebuilt-apps-if-you-downloaded-them)).
+
+## Screenshots
+
+![Laser pointer with glowing trail](docs/shots/06-laser.jpg)
+
+![Name + happiness badges](docs/shots/08-badges.jpg)
+
+![Settings: community cats, create your own cat, breed picker](docs/shots/12-settings.jpg)
 
 ## What's new in 4.2
 - **Community cats** — browse cats published by their owners in Settings and add one to your desktop.
@@ -42,7 +50,7 @@ Install steps per platform are at the bottom of this README
 
 - **13 new breeds** 🐱 — Chartreux, Devon Rex, Egyptian Mau, Exotic Shorthair, German Rex, Havana Brown, Korat, Kurilean Bobtail, LaPerm, Maine Coon (big!), Manx, Munchkin (small!) and Nebelung, each with her own traits and bio, marked **NEW** in Settings. / **13 rase noi** — marcate **NEW** în Setări.
 
-<p align="center"><img src="docs/breeds-v4-gallery.png" width="1000" alt="Carol, Mina and 21 breeds"></p>
+<p align="center"><img src="docs/shots/05-breeds.jpg" width="1000" alt="Carol, Mina and 6 breeds"></p>
 
 ## Community cats
 Cats created and published by their owners, with consent, from the app
@@ -63,7 +71,7 @@ announces the new version, the other says where to update.
 
 ## What's new in 3.0
 
-![All available cats: Carol, Mina and the 8 new breeds](docs/breeds-v3.png)
+![All available cats: Carol, Mina and 6 breeds](docs/shots/05-breeds.jpg)
 
 * **Add cats by breed** — besides Carol and Mina (Persians), you can now add cats from
   **8 breeds**: Russian Blue, Abyssinian, American Shorthair, Birman, Bombay,
@@ -125,13 +133,13 @@ cutia și stâlpul se pot muta oriunde, iar pisicile sar pe linia lor.*
 ## Screenshots
 
 **Playing** — chasing the ball and hunting the laser dot.
-![Carol running after the ball while Mina hunts the laser dot](docs/screenshot-play.png)
+![Carol running after the ball while Mina hunts the laser dot](docs/shots/06-laser.jpg)
 
 **Food & water** — the care card's Food tab, dinner bowl and water fountain.
 ![Carol's care card on the Food tab, with dinner bowl and water fountain](docs/screenshot-food.png)
 
 **Nap time** — sleeping recharges the energy battery.
-![Carol and Mina asleep, energy batteries recharging](docs/screenshot-nap.png)
+![Carol and Mina asleep, energy batteries recharging](docs/shots/03-sleep.jpg)
 
 **În română** — the whole interface in Romanian (Tricks tab shown).
 ![Interfața în română: cardul Minei pe tab-ul Trucuri](docs/screenshot-ro.png)
@@ -143,10 +151,10 @@ cutia și stâlpul se pot muta oriunde, iar pisicile sar pe linia lor.*
 ![Carol and Mina on a Linux desktop next to a terminal](docs/screenshot-linux.png)
 
 **Zoomies!** — both cats in full sprint.
-![Carol and Mina sprinting at each other with the ball](docs/screenshot-zoomies.png)
+![Carol and Mina sprinting at each other with the ball](docs/shots/09-wheee.jpg)
 
 **Jump & high five** — tricks in action.
-![Mina mid-jump while Carol gives a high five](docs/screenshot-jump.png)
+![Mina mid-jump while Carol gives a high five](docs/shots/02-play-hearts.jpg)
 
 ## Run it (from source)
 Needs [Node.js](https://nodejs.org) (LTS) once.
