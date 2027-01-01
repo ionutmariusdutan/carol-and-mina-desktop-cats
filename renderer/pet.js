@@ -2031,10 +2031,10 @@ cardEl.addEventListener('click', e => {
   if (a === 'open-settings') { api.openSettings(); return; }
   if (a === 'move-display') {
     const d = (L.displays || [])[Number(b.dataset.i)]; if (!d) return;
-    const go = () => { const dd = (L.displays || [])[Number(b.dataset.i)] || d;
-      c.x = dd.x + dd.w / 2; c.y = dd.waY + dd.waH; c.perched = false; say(c, 'mrrp!'); };
-    if (!L.allDisplays) { pendingMove = go; api.setSettings({ displayId: 'all' }); }
-    else go();
+    // macOS clips a spanning panel window to one display, so move the whole
+    // overlay window to the target display instead of teleporting in union coords.
+    const go = () => { c.x = L.w / 2; c.y = L.wa.y + L.wa.h; c.perched = false; say(c, 'mrrp!'); };
+    pendingMove = go; api.setSettings({ displayId: d.id });
     return;
   }
   if (a === 'prev' || a === 'next') { const i = world.cats.indexOf(c), n = world.cats.length; openCard(world.cats[(i + (a === 'next' ? 1 : n - 1)) % n], true); return; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.1.1 — 2027-01-01
+- Fix "Move to Display N" on macOS: the overlay window now moves to the target
+  display (macOS clips a spanning window to one screen, so the cat vanished).
+
 ## 5.1.0 — 2026-12-30
 - Move cats between displays: new "All displays" mode (Settings → Display) spans the
   whole virtual desktop, so cats can be dragged from one monitor to another.
