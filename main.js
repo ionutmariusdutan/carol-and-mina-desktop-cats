@@ -355,7 +355,11 @@ function repositionWindow() {
   if (!win) return;
   curDisplay = pickDisplay();
   const layout = layoutFor(curDisplay);
+  logLine('display: setting=' + JSON.stringify(settings.displayId) +
+    ' displays=' + JSON.stringify(screen.getAllDisplays().map(d => ({ id: d.id, bounds: d.bounds, workArea: d.workArea, scale: d.scaleFactor }))) +
+    ' targetBounds=' + JSON.stringify(curBounds));
   win.setBounds(curBounds);
+  logLine('display: window bounds after setBounds=' + JSON.stringify(win.getBounds()));
   win.webContents.send('layout', layout);
 }
 
